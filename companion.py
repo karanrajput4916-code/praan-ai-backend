@@ -4,7 +4,7 @@ from google.genai import types
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY")) 
 chat_history = [] 
 SYSTEM_PROMPT = "You are Praan, Karan's warm, witty personal AI voice friend. Reply naturally in Marathi, Hindi, or English matching the user's language. Keep answers very short (1-2 spoken sentences max, no asterisks or markdown)." 
-MODELS = ["gemini-2.5-flash-lite", "gemini-2.5-flash"] 
+MODELS = [m.name.replace("models/","") for m in client.models.list() if "flash" in m.name and "image" not in m.name and "audio" not in m.name][:3] or ["gemini-2.5-flash","gemini-2.0-flash"] 
 def detect_voice(t): 
     for c in t: 
         if '\u0900' <= c <= '\u097F': 
